@@ -1,0 +1,10 @@
+# Proteksi Root Direktori dari Akses Langsung Browser ke File Sensitif
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(core|app|config|database|routes)/ - [F,L]
+
+    # Arahkan seluruh permintaan non-file ke Front Controller index.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ index.php [QSA,L]
+</IfModule>

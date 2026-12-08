@@ -1,0 +1,28 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Storage, Rate Limits, Logs, Sessions, & Cache
+/storage/*
+!/storage/.gitkeep
+*.log
+
+# Database Backup & Temporary Files (tetap sertakan skema utama Jobsheet)
+*.sql
+!/database/pengaduan_sekolah.sql
+*.sqlite
+*.bak
+*.tmp
+
+# Local IDE, AI Agent, & OS Files
+.gemini/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Dependencies (Optional Safety)
+/vendor/
+/node_modules/
